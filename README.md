@@ -1,44 +1,33 @@
-# Firework Simulator
+# Simulateur de feux d’artifice
 
-Based on [Firework Simulator v2](https://codepen.io/MillerTime/pen/XgpNwb) by Caleb Miller.
-Chinese localization previously published by [troyxun/fireworks-simulator](https://github.com/troyxun/fireworks-simulator) (copied here as a new repository, not a GitHub fork).
+Simulateur canvas multi-obus, interface en français.
 
 <br>
 
 <p align="center">
     <img src="assets/image/demo.webp" alt="demo" width="480">
-    <h3 align="center">Firework Simulator</h3>
+    <h3 align="center">Simulateur de feux d’artifice</h3>
     <p align="center">
-        Multi-shell canvas fireworks simulator.
+        Plusieurs types d’obus, tir automatique, mode finale, son.
         <br>
-        <a href="https://github.com/Kam3leoN/firework-simulator/blob/main/README.md"><strong>Docs »</strong></a>
-        <br>
-        <a href="https://github.com/Kam3leoN/firework-simulator/blob/main/README.zh.md"><strong>中文文档 »</strong></a>
-        <br>
-        <a href="https://github.com/Kam3leoN/firework-simulator/issues">Report Bug</a>
+        <a href="https://github.com/Kam3leoN/firework-simulator/issues">Signaler un bug</a>
         ·
-        <a href="https://github.com/Kam3leoN/firework-simulator/issues">Suggest Feature</a>
+        <a href="https://github.com/Kam3leoN/firework-simulator/issues">Proposer une idée</a>
     </p>
 </p>
 
-## Keyboard shortcuts
+## Raccourcis
 
-- P — Pause / resume
-- O — Settings
+- **P** — Pause / reprise
+- **O** — Réglages
 
-## Controls
+## Commandes
 
-- Top-left pause icon — pause / resume
-- Speaker icon — sound on / off
-- Cog icon — settings
-- Drag near the bottom of the screen — animation speed
+- Icône pause (haut gauche) — pause / reprise
+- Icône haut-parleur — son
+- Icône engrenage — réglages
+- Glisser en bas de l’écran — vitesse d’animation
 
-## Credits
+## Licence
 
-- Original demo: [Caleb Miller](https://cmiller.tech/) — [CodePen](https://codepen.io/MillerTime/pen/XgpNwb)
-- Chinese translation: [Troy](https://github.com/troyxun)
-- This repository: [Kam3leoN](https://github.com/Kam3leoN)
-
-## License
-
-[MIT](./LICENSE) © Troy, Kam3leoN
+[MIT](./LICENSE) © Kam3leoN

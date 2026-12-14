@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>烟花模拟器 v2</title>
+    <title>Simulateur de feux d'artifice</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -45,8 +45,8 @@
 <!-- App -->
 <div class="container">
     <div class="loading-init">
-        <div class="loading-init__header">加载中</div>
-        <div class="loading-init__status">正在装填烟花……</div>
+        <div class="loading-init__header">Chargement</div>
+        <div class="loading-init__status">Assemblage des obus…</div>
     </div>
     <div class="stage-container remove">
         <div class="canvas-container">
@@ -69,53 +69,52 @@
                 <div class="btn btn--bright close-menu-btn">
                     <svg fill="white" width="24" height="24"><use href="#icon-close" xlink:href="#icon-close"></use></svg>
                 </div>
-                <div class="menu__header">设置</div>
-                <div class="menu__subheader">点按设置项名称以查看更多信息。</div>
+                <div class="menu__header">Réglages</div>
+                <div class="menu__subheader">Cliquez sur un libellé pour plus d’infos.</div>
                 <form>
                     <div class="form-option form-option--select">
-                        <label class="shell-type-label">烟花类型</label>
+                        <label class="shell-type-label">Type d’obus</label>
                         <select class="shell-type"></select>
                     </div>
                     <div class="form-option form-option--select">
-                        <label class="shell-size-label">烟花大小</label>
+                        <label class="shell-size-label">Taille d’obus</label>
                         <select class="shell-size"></select>
                     </div>
                     <div class="form-option form-option--select">
-                        <label class="quality-ui-label">渲染质量</label>
+                        <label class="quality-ui-label">Qualité</label>
                         <select class="quality-ui"></select>
                     </div>
                     <div class="form-option form-option--select">
-                        <label class="sky-lighting-label">照亮天空</label>
+                        <label class="sky-lighting-label">Éclairage du ciel</label>
                         <select class="sky-lighting"></select>
                     </div>
                     <div class="form-option form-option--select">
-                        <label class="scaleFactor-label">天空缩放</label>
+                        <label class="scaleFactor-label">Échelle</label>
                         <select class="scaleFactor"></select>
                     </div>
                     <div class="form-option form-option--checkbox">
-                        <label class="auto-launch-label">自动燃放</label>
+                        <label class="auto-launch-label">Tir automatique</label>
                         <input class="auto-launch" type="checkbox" />
                     </div>
                     <div class="form-option form-option--checkbox form-option--finale-mode">
-                        <label class="finale-mode-label">同时燃放</label>
+                        <label class="finale-mode-label">Mode finale</label>
                         <input class="finale-mode" type="checkbox" />
                     </div>
                     <div class="form-option form-option--checkbox">
-                        <label class="hide-controls-label">隐藏按钮</label>
+                        <label class="hide-controls-label">Masquer les commandes</label>
                         <input class="hide-controls" type="checkbox" />
                     </div>
                     <div class="form-option form-option--checkbox form-option--fullscreen">
-                        <label class="fullscreen-label">全屏体验</label>
+                        <label class="fullscreen-label">Plein écran</label>
                         <input class="fullscreen" type="checkbox" />
                     </div>
                     <div class="form-option form-option--checkbox">
-                        <label class="long-exposure-label">保留光轨</label>
+                        <label class="long-exposure-label">Obturateur ouvert</label>
                         <input class="long-exposure" type="checkbox" />
                     </div>
                 </form>
                 <div class="credits">
-                    Passionately built by <a href="https://cmiller.tech" target="_blank">Caleb Miller</a>.<br>
-                    Translated by <a href="https://github.com/troyxun" target="_blank">Troy</a>.
+                    <a href="https://github.com/Kam3leoN/firework-simulator" target="_blank" rel="noopener">Kam3leoN</a>
                 </div>
             </div>
         </div>
@@ -125,7 +124,7 @@
         <div class="help-modal__dialog">
             <div class="help-modal__header"></div>
             <div class="help-modal__body"></div>
-            <button type="button" class="help-modal__close-btn">关闭</button>
+            <button type="button" class="help-modal__close-btn">Fermer</button>
         </div>
     </div>
 </div>

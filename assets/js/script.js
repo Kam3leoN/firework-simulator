@@ -124,7 +124,7 @@ const store = {
 		// at render time, and parsing on change.
 		config: {
 			quality: String(IS_HIGH_END_DEVICE ? QUALITY_HIGH : QUALITY_NORMAL), // will be mirrored to a global variable named `quality` in `configDidUpdate`, for perf.
-			shell: '随机',
+			shell: 'Aléatoire',
 			size: IS_DESKTOP
 				? '3' // Desktop default
 				: IS_HEADER 
@@ -296,47 +296,47 @@ const scaleFactorSelector = () => store.state.config.scaleFactor;
 
 
 
-// Help Content
+// Help Content (FR — from original English option copy)
 const helpContent = {
 	shellType: {
-		header: '烟花类型',
-		body: '燃放的烟花类型。选择「随机」以获得更好的焰火样式。'
+		header: 'Type d’obus',
+		body: 'Le type de feu d’artifice lancé. Choisissez « Aléatoire » pour un bel assortiment !'
 	},
 	shellSize: {
-		header: '烟花大小',
-		body: '燃放烟花所生成的焰火的大小。更大的烟花具有更大的焰火范围和更多的子焰数量，但也需要消耗更多的算力，并可能导致渲染卡顿。'
+		header: 'Taille d’obus',
+		body: 'La taille des feux d’artifice. Calquée sur les calibres réels : les gros obus donnent de plus grandes explosions, plus d’étoiles et parfois des effets plus complexes. Ils demandent aussi plus de puissance et peuvent provoquer des ralentissements.'
 	},
 	quality: {
-		header: '渲染质量',
-		body: '燃放烟花所生成的焰火的渲染质量。高质量会增加子焰的生成数量，并可能导致渲染卡顿。如果焰火动画不流畅，可以尝试降低渲染质量。'
+		header: 'Qualité',
+		body: 'Qualité graphique globale. Si l’animation n’est pas fluide, baissez la qualité. La haute qualité augmente fortement le nombre d’étincelles et peut ralentir.'
 	},
 	skyLighting: {
-		header: '照亮天空',
-		body: '燃放烟花所生成的焰火将会照亮天空。如果天空看起来太亮，可以将其设置为「较暗」或「关闭」。'
+		header: 'Éclairage du ciel',
+		body: 'Illumine l’arrière-plan quand les feux explosent. Si le ciel paraît trop clair, essayez « Atténué » ou « Aucun ».'
 	},
 	scaleFactor: {
-		header: '天空缩放',
-		body: '缩放整片天空在屏幕上显示的区域大小，对于在小尺寸设备上燃放的较大的烟花，适当缩小比例会更便于观赏。'
+		header: 'Échelle',
+		body: 'Agrandit ou réduit tous les feux, comme si vous vous rapprochiez ou éloigniez. Pour les gros obus, surtout sur téléphone ou tablette, diminuer un peu l’échelle peut aider.'
 	},
 	autoLaunch: {
-		header: '自动燃放',
-		body: '自动燃放烟花，和好友一起坐下来欣赏烟花表演吧！禁用以手动控制烟花燃放。'
+		header: 'Tir automatique',
+		body: 'Lance des séquences automatiquement. Installez-vous et profitez du spectacle, ou désactivez pour tout contrôler.'
 	},
 	finaleMode: {
-		header: '同时燃放',
-		body: '同时燃放更多烟花，但可能会导致渲染卡顿。需要同时开启「自动燃放」。'
+		header: 'Mode finale',
+		body: 'Lance des salves intenses. Peut ralentir. Nécessite « Tir automatique ».'
 	},
 	hideControls: {
-		header: '隐藏按钮',
-		body: '隐藏屏幕顶部的按钮控件，可以获得沉浸式的燃放体验，或者进行屏幕截图。隐藏后，点按屏幕右上角可以重新打开唤出菜单。'
+		header: 'Masquer les commandes',
+		body: 'Masque les commandes translucides en haut de l’écran. Utile pour les captures ou une expérience plus immersive. Une fois masquées, touchez le coin supérieur droit pour rouvrir ce menu.'
 	},
 	fullscreen: {
-		header: '全屏体验',
-		body: '切换全屏模式以获得更加沉浸式的燃放体验。'
+		header: 'Plein écran',
+		body: 'Active ou quitte le mode plein écran.'
 	},
 	longExposure: {
-		header: '保留光轨',
-		body: '在天空中保留焰火的轨迹，类似于相机 B 门或多张堆栈。'
+		header: 'Obturateur ouvert',
+		body: 'Effet expérimental qui conserve de longues traînées lumineuses, comme un obturateur de camera laissé ouvert.'
 	}
 };
 
@@ -752,7 +752,7 @@ const horsetailShell = (size=1) => {
 };
 
 function randomShellName() {
-	return Math.random() < 0.5 ? 'Crysanthemum 菊花' : shellNames[(Math.random() * (shellNames.length - 1) + 1) | 0 ];
+	return Math.random() < 0.5 ? 'Crysanthemum' : shellNames[(Math.random() * (shellNames.length - 1) + 1) | 0 ];
 }
 
 function randomShell(size) {
@@ -769,9 +769,9 @@ function shellFromConfig(size) {
 // Get a random shell, not including processing intensive varients
 // Note this is only random when "Random" shell is selected in config.
 // Also, this does not create the shell, only returns the factory function.
-const fastShellBlacklist = ['Falling Leaves 落叶', 'Floral 花卉喷', 'Willow 柳形瀑布'];
+const fastShellBlacklist = ['Falling Leaves', 'Floral', 'Willow'];
 function randomFastShell() {
-	const isRandom = shellNameSelector() === '随机';
+	const isRandom = shellNameSelector() === 'Aléatoire';
 	let shellName = isRandom ? randomShellName() : shellNameSelector();
 	if (isRandom) {
 		while (fastShellBlacklist.includes(shellName)) {
@@ -783,18 +783,18 @@ function randomFastShell() {
 
 
 const shellTypes = {
-	'随机': randomShell,
-	'Crackle 爆裂烟花': crackleShell,
-	'Crossette 裂焰蕙花': crossetteShell,
-	'Crysanthemum 菊花': crysanthemumShell,
-	'Falling Leaves 落叶': fallingLeavesShell,
-	'Floral 花卉喷': floralShell,
-	'Ghost 幽灵烟花': ghostShell,
-	'Horse Tail 马尾烟花': horsetailShell,
-	'Palm 棕榈烟花': palmShell,
-	'Ring 球状烟花': ringShell,
-	'Strobe 脉冲窜天猴': strobeShell,
-	'Willow 柳形瀑布': willowShell
+	'Aléatoire': randomShell,
+	'Crackle': crackleShell,
+	'Crossette': crossetteShell,
+	'Crysanthemum': crysanthemumShell,
+	'Falling Leaves': fallingLeavesShell,
+	'Floral': floralShell,
+	'Ghost': ghostShell,
+	'Horse Tail': horsetailShell,
+	'Palm': palmShell,
+	'Ring': ringShell,
+	'Strobe': strobeShell,
+	'Willow': willowShell
 };
 
 const shellNames = Object.keys(shellTypes);
@@ -819,15 +819,15 @@ function init() {
 	appNodes.shellSize.innerHTML = options;
 	
 	setOptionsForSelect(appNodes.quality, [
-		{ label: '低', value: QUALITY_LOW },
-		{ label: '中', value: QUALITY_NORMAL },
-		{ label: '高', value: QUALITY_HIGH }
+		{ label: 'Faible', value: QUALITY_LOW },
+		{ label: 'Normale', value: QUALITY_NORMAL },
+		{ label: 'Élevée', value: QUALITY_HIGH }
 	]);
 	
 	setOptionsForSelect(appNodes.skyLighting, [
-		{ label: '关闭', value: SKY_LIGHT_NONE },
-		{ label: '较暗', value: SKY_LIGHT_DIM },
-		{ label: '正常', value: SKY_LIGHT_NORMAL }
+		{ label: 'Aucun', value: SKY_LIGHT_NONE },
+		{ label: 'Atténué', value: SKY_LIGHT_DIM },
+		{ label: 'Normal', value: SKY_LIGHT_NORMAL }
 	]);
 	
 	// 0.9 is mobile default
@@ -976,7 +976,7 @@ function seqPyramid() {
 	const randomSpecialShell = randomShell;
 
 	function launchShell(x, useSpecial) {
-		const isRandom = shellNameSelector() === '随机';
+		const isRandom = shellNameSelector() === 'Aléatoire';
 		let shellType = isRandom
 			? useSpecial ? randomSpecialShell : randomMainShell
 			: shellTypes[shellNameSelector()];
@@ -1020,7 +1020,7 @@ function seqSmallBarrage() {
 	
 	// (cos(x*5π+0.5π)+1)/2 is a custom wave bounded by 0 and 1 used to set varying launch heights
 	function launchShell(x, useSpecial) {
-		const isRandom = shellNameSelector() === '随机';
+		const isRandom = shellNameSelector() === 'Aléatoire';
 		let shellType = isRandom
 			? useSpecial ? randomSpecialShell : randomMainShell
 			: shellTypes[shellNameSelector()];
@@ -2287,20 +2287,17 @@ function setLoadingStatus(status) {
 	document.querySelector('.loading-init__status').textContent = status;
 }
 
-// CodePen profile header doesn't need audio, just initialize.
 if (IS_HEADER) {
 	init();
 } else {
 	// Allow status to render, then preload assets and start app.
-	setLoadingStatus('点燃引线中……');
+	setLoadingStatus('Mise à feu…');
 	setTimeout(() => {
 		soundManager.preload()
 		.then(
 			init,
 			reason => {
-				// Codepen preview doesn't like to load the audio, so just init to fix the preview for now.
 				init();
-				// setLoadingStatus('Error Loading Audio');
 				return Promise.reject(reason);
 			}
 		);
