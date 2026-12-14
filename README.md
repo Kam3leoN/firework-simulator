@@ -10,6 +10,8 @@ Simulateur canvas multi-obus, interface en français.
     <p align="center">
         Plusieurs types d’obus, tir automatique, mode finale, son.
         <br>
+        <a href="https://firework-simulator-beryl.vercel.app"><strong>Démo en ligne »</strong></a>
+        <br>
         <a href="https://github.com/Kam3leoN/firework-simulator/issues">Signaler un bug</a>
         ·
         <a href="https://github.com/Kam3leoN/firework-simulator/issues">Proposer une idée</a>
